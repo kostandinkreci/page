@@ -1,0 +1,240 @@
+<!--
+  ============================================================
+  HACKER BIRTHDAY MESSAGE
+  ------------------------------------------------------------
+  HOW TO USE:
+  1. Change the name below (line marked "CHANGE HER NAME HERE").
+  2. Open this file in any browser (double-click it).
+  3. Screen-record it (phone or computer), then send the
+     video on WhatsApp.
+  
+  URL to set the name without editing the file.
+  ============================================================
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACCESS GRANTED</title>
+<style>
+  :root{
+    --bg:#02040a;
+    --green:#00ff9c;
+    --green-dim:#0a8a5c;
+    --pink:#ff2d78;
+    --pink-glow:#ff6fae;
+    --gold:#ffd34e;
+    --mono:"SF Mono",ui-monospace,"Cascadia Code","Fira Code",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);overflow:hidden}
+  #matrix{position:fixed;inset:0;z-index:0;opacity:.35}
+
+  .stage{position:relative;z-index:1;height:100%;display:flex;align-items:center;justify-content:center;padding:20px}
+
+  /* --- terminal --- */
+  .term{
+    width:min(680px,94vw);
+    background:rgba(3,8,14,.86);
+    border:1px solid rgba(0,255,156,.35);
+    border-radius:10px;
+    box-shadow:0 0 40px rgba(0,255,156,.15),inset 0 0 60px rgba(0,255,156,.04);
+    font-family:var(--mono);
+    color:var(--green);
+    overflow:hidden;
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(0,255,156,.06);border-bottom:1px solid rgba(0,255,156,.18)}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .dot.r{background:#ff5f56}.dot.y{background:#ffbd2e}.dot.g{background:#27c93f}
+  .bar .path{margin-left:8px;font-size:12px;color:var(--green-dim);letter-spacing:.5px}
+  .screen{padding:20px 20px 26px;min-height:280px;font-size:15px;line-height:1.75}
+  .line{white-space:pre-wrap;word-break:break-word}
+  .prompt{color:var(--green-dim)}
+  .ok{color:var(--green);text-shadow:0 0 8px rgba(0,255,156,.7)}
+  .warn{color:var(--gold)}
+  .cursor{display:inline-block;width:9px;height:17px;background:var(--green);vertical-align:-3px;animation:blink 1s steps(1) infinite;box-shadow:0 0 8px var(--green)}
+  @keyframes blink{50%{opacity:0}}
+
+  .barwrap{margin:6px 0}
+  .progress{color:var(--green);letter-spacing:1px}
+
+  /* --- reveal --- */
+  .reveal{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity 1s ease}
+  .reveal.show{opacity:1}
+  .hb{
+    font-family:var(--mono);
+    font-weight:800;
+    letter-spacing:2px;
+    line-height:1.05;
+    font-size:clamp(30px,8vw,74px);
+    color:#fff;
+    text-shadow:0 0 18px var(--pink),0 0 40px var(--pink),0 0 80px rgba(255,45,120,.6);
+    animation:pop .8s cubic-bezier(.2,1.4,.3,1) both;
+  }
+  .name{
+    display:block;margin-top:10px;
+    color:var(--pink-glow);
+    font-size:clamp(26px,7vw,64px);
+    text-shadow:0 0 20px var(--pink),0 0 60px var(--pink);
+  }
+  .sub{margin-top:26px;font-family:var(--mono);color:var(--green);font-size:clamp(13px,2.6vw,17px);opacity:.9;text-shadow:0 0 10px rgba(0,255,156,.5);max-width:640px}
+  @keyframes pop{0%{transform:scale(.6);filter:blur(8px);opacity:0}100%{transform:scale(1);filter:blur(0);opacity:1}}
+
+  .replay{
+    margin-top:34px;font-family:var(--mono);font-size:13px;letter-spacing:1px;
+    color:var(--green);background:transparent;border:1px solid var(--green-dim);
+    padding:10px 18px;border-radius:6px;cursor:pointer;transition:.2s;
+  }
+  .replay:hover{background:rgba(0,255,156,.12);box-shadow:0 0 20px rgba(0,255,156,.35)}
+
+  .heart{position:fixed;bottom:-40px;z-index:2;font-size:24px;pointer-events:none;animation:float linear forwards}
+  @keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+
+  @media (prefers-reduced-motion:reduce){.cursor{animation:none}.heart{display:none}}
+</style>
+
+<canvas id="matrix"></canvas>
+
+<div class="stage">
+  <div class="term" id="term">
+    <div class="bar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="path">root@heart:~#</span>
+    </div>
+    <div class="screen" id="screen"></div>
+  </div>
+</div>
+
+<div class="reveal" id="reveal">
+  <div class="hb">HAPPY BIRTHDAY<span class="name" id="revealName">❤</span></div>
+  <div class="sub" id="revealSub"></div>
+  <button class="replay" onclick="run()">&gt; ./run_again.sh</button>
+</div>
+
+<script>
+/* ======= CHANGE HER NAME HERE ======= */
+let NAME = "MY WIFEY";
+/* ==================================== */
+
+// allow ?name=Anna in the URL too
+const p = new URLSearchParams(location.search).get("name");
+if (p) NAME = p.replace(/[<>]/g,"").slice(0,24);
+
+const screen = document.getElementById("screen");
+const reveal = document.getElementById("reveal");
+document.getElementById("revealName").textContent = NAME + " ❤";
+document.getElementById("revealSub").textContent =
+  "status: you make my life better  |  uptime: every day since we met  |  bugs found: 0";
+
+const script = [
+  {t:"prompt", s:"$ ssh root@heart.server"},
+  {t:"line",   s:"Authenticating identity..."},
+  {t:"ok",     s:"[ OK ] fingerprint matched: it's you 💚"},
+  {t:"prompt", s:"$ sudo access ./secret_message"},
+  {t:"warn",   s:"WARNING: emotions detected. proceeding anyway."},
+  {t:"bar"},
+  {t:"ok",     s:"ACCESS GRANTED ✓"},
+  {t:"line",   s:"Decrypting payload..."},
+  {t:"line",   s:"............................................"},
+  {t:"done"}
+];
+
+let heartTimer;
+
+async function type(text, cls){
+  const div = document.createElement("div");
+  div.className = "line " + (cls||"");
+  screen.appendChild(div);
+  const cur = document.createElement("span");
+  cur.className = "cursor";
+  div.appendChild(cur);
+  for (let i=0;i<text.length;i++){
+    cur.insertAdjacentText("beforebegin", text[i]);
+    await wait(18 + Math.random()*30);
+  }
+  cur.remove();
+  screen.scrollTop = screen.scrollHeight;
+}
+
+function wait(ms){return new Promise(r=>setTimeout(r,ms));}
+
+async function progressBar(){
+  const div = document.createElement("div");
+  div.className = "line progress barwrap";
+  screen.appendChild(div);
+  const total = 26;
+  for (let i=0;i<=total;i++){
+    const pct = Math.round(i/total*100);
+    div.textContent = "[" + "█".repeat(i) + "░".repeat(total-i) + "] " + pct + "%";
+    await wait(55);
+  }
+}
+
+async function run(){
+  clearInterval(heartTimer);
+  document.querySelectorAll(".heart").forEach(h=>h.remove());
+  reveal.classList.remove("show");
+  reveal.style.pointerEvents = "none";
+  document.getElementById("term").style.opacity = "1";
+  document.getElementById("term").style.transform = "none";
+  screen.innerHTML = "";
+  await wait(400);
+
+  for (const step of script){
+    if (step.t === "bar"){ await progressBar(); }
+    else if (step.t === "done"){
+      await wait(500);
+      document.getElementById("term").style.opacity = "0";
+      document.getElementById("term").style.transform = "scale(.96)";
+      await wait(600);
+      reveal.classList.add("show");
+      reveal.style.pointerEvents = "auto";
+      startHearts();
+    }
+    else {
+      await type(step.s, step.t==="prompt"?"prompt":step.t);
+      await wait(step.t==="prompt"?260:160);
+    }
+  }
+}
+
+function startHearts(){
+  const emojis = ["❤","💚","🎂","✨","💛","🎉"];
+  heartTimer = setInterval(()=>{
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (18 + Math.random()*26) + "px";
+    h.style.animationDuration = (4 + Math.random()*4) + "s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(), 8000);
+  }, 320);
+}
+
+/* --- matrix rain background --- */
+const cv = document.getElementById("matrix"), ctx = cv.getContext("2d");
+let cols, drops;
+function sizeMatrix(){
+  cv.width = innerWidth; cv.height = innerHeight;
+  cols = Math.floor(cv.width/16);
+  drops = Array(cols).fill(1);
+}
+sizeMatrix();
+addEventListener("resize", sizeMatrix);
+const glyphs = "01ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜｦｲｸｺｿﾁﾄﾉﾔﾕﾗﾘﾜ█▓<>/{}[]=+*".split("");
+function drawMatrix(){
+  ctx.fillStyle = "rgba(2,4,10,.08)";
+  ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.fillStyle = "#00ff9c";
+  ctx.font = "15px monospace";
+  for (let i=0;i<drops.length;i++){
+    const ch = glyphs[Math.floor(Math.random()*glyphs.length)];
+    ctx.fillText(ch, i*16, drops[i]*16);
+    if (drops[i]*16 > cv.height && Math.random()>.975) drops[i]=0;
+    drops[i]++;
+  }
+}
+setInterval(drawMatrix, 55);
+
+run();
+</script>
