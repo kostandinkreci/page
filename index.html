@@ -121,20 +121,21 @@ if (p) NAME = p.replace(/[<>]/g,"").slice(0,24);
 
 const screen = document.getElementById("screen");
 const reveal = document.getElementById("reveal");
-document.getElementById("revealName").textContent = NAME + " ❤";
+document.getElementById("revealName").textContent = NAME + " ❤️";
 document.getElementById("revealSub").textContent =
-  "status: you make my life better  |  uptime: every day since we met  |  bugs found: 0";
+  "status: my love for you blooms forever 🌹 | uptime: every beat of my heart ❤️ | bugs found: 0";
 
 const script = [
   {t:"prompt", s:"$ ssh root@heart.server"},
   {t:"line",   s:"Authenticating identity..."},
-  {t:"ok",     s:"[ OK ] fingerprint matched: it's you 💚"},
+  {t:"ok",     s:"[ OK ] fingerprint matched: it's you 🌹❤️"},
   {t:"prompt", s:"$ sudo access ./secret_message"},
-  {t:"warn",   s:"WARNING: emotions detected. proceeding anyway."},
+  {t:"warn",   s:"WARNING: heart overload detected 🌹"},
   {t:"bar"},
   {t:"ok",     s:"ACCESS GRANTED ✓"},
-  {t:"line",   s:"Decrypting payload..."},
-  {t:"line",   s:"............................................"},
+  {t:"line",   s:"Decrypting your love..."},
+  {t:"line",   s:"I love you more than words can say 🌹❤️"},
+  {t:"line",   s:"You are my favorite person, always 🌹"},
   {t:"done"}
 ];
 
@@ -198,7 +199,7 @@ async function run(){
 }
 
 function startHearts(){
-  const emojis = ["❤","💚","🎂","✨","💛","🎉"];
+  const emojis = ["🌹","❤️","💖","🌹🌹","❤️🌹"];
   heartTimer = setInterval(()=>{
     const h = document.createElement("div");
     h.className = "heart";
